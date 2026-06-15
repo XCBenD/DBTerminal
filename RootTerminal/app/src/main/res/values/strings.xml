@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Root Terminal</string>
+    <string name="terminal_hint">输入命令...</string>
+    <string name="execute">执行</string>
+    <string name="clear">清空</string>
+    <string name="root_mode">Root模式</string>
+    <string name="normal_mode">普通模式</string>
+    <string name="run_script">运行脚本</string>
+    <string name="select_file">选择文件</string>
+    <string name="root_granted">已获取Root权限</string>
+    <string name="root_denied">Root权限被拒绝</string>
+    <string name="command_executed">命令执行完成</string>
+</resources>

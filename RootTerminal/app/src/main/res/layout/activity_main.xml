@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mainLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/terminal_background"
+    tools:context=".MainActivity">
+
+    <!-- MT风格工具栏 - 左右分布 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:orientation="horizontal"
+        android:padding="4dp"
+        android:gravity="center_vertical">
+
+        <!-- 左侧按钮组 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="start|center_vertical">
+
+            <Button
+                android:id="@+id/btnThemeBlack"
+                android:layout_width="56dp"
+                android:layout_height="36dp"
+                android:text="黑"
+                android:textSize="11sp"
+                android:layout_marginEnd="2dp"
+                android:backgroundTint="#222222"
+                android:textColor="#00FF00"/>
+
+            <Button
+                android:id="@+id/btnThemeWhite"
+                android:layout_width="56dp"
+                android:layout_height="36dp"
+                android:text="白"
+                android:textSize="11sp"
+                android:layout_marginEnd="2dp"
+                android:backgroundTint="#EEEEEE"
+                android:textColor="#000000"/>
+
+        </LinearLayout>
+
+        <!-- 右侧按钮组 -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:gravity="end|center_vertical">
+
+            <Button
+                android:id="@+id/btnThemeBlue"
+                android:layout_width="56dp"
+                android:layout_height="36dp"
+                android:text="蓝"
+                android:textSize="11sp"
+                android:layout_marginEnd="2dp"
+                android:backgroundTint="#001E3C"
+                android:textColor="#00FFFF"/>
+
+            <Button
+                android:id="@+id/btnClear"
+                android:layout_width="56dp"
+                android:layout_height="36dp"
+                android:text="清屏"
+                android:textSize="11sp"
+                android:layout_marginEnd="2dp"
+                android:backgroundTint="#FF5722"/>
+
+            <Button
+                android:id="@+id/btnRunScript"
+                android:layout_width="64dp"
+                android:layout_height="36dp"
+                android:text="脚本"
+                android:textSize="11sp"
+                android:backgroundTint="#4CAF50"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Root模式切换 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="4dp">
+
+        <ToggleButton
+            android:id="@+id/toggleRoot"
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:textOff="⚠️ 普通模式 - 点击切换ROOT"
+            android:textOn="✅ ROOT模式已开启"
+            android:checked="false"
+            android:textSize="12sp"
+            android:backgroundTint="@color/teal_200"/>
+
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/scrollView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <TextView
+            android:id="@+id/tvTerminalOutput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/terminal_text"
+            android:textSize="13sp"
+            android:typeface="monospace"
+            android:padding="8dp"
+            android:text="Root Terminal v1.0\n===============\n点击顶部按钮切换主题\n打开ROOT模式执行su命令\n\n"/>
+
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="8dp"
+        android:background="#111111">
+
+        <EditText
+            android:id="@+id/etCommand"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="输入命令，如: ls, su, cat /proc/cpuinfo"
+            android:textColor="@color/terminal_input"
+            android:textColorHint="#666666"
+            android:background="@null"
+            android:singleLine="true"
+            android:imeOptions="actionDone"/>
+
+        <Button
+            android:id="@+id/btnExecute"
+            android:layout_width="64dp"
+            android:layout_height="wrap_content"
+            android:text="执行"
+            android:textSize="12sp"
+            android:backgroundTint="#673AB7"/>
+
+    </LinearLayout>
+
+</LinearLayout>
